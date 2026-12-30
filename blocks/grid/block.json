@@ -1,0 +1,44 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "castleplugins/media-boxes",
+	"title": "Media Boxes",
+	"category": "media",
+	"icon": "grid-view",
+	"description": "Show one of your Media Boxes grids, with its filters and lightbox.",
+	"keywords": [
+		"grid",
+		"gallery",
+		"portfolio",
+		"masonry",
+		"lightbox"
+	],
+	"textdomain": "castle-media-boxes",
+	"attributes": {
+		"gridId": {
+			"type": "number",
+			"default": 0
+		},
+		"theme": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "file:../../build/block.js",
+	"editorStyle": "file:../../build/block.css",
+	"script": [
+		"media-boxes",
+		"mbwp-front"
+	],
+	"style": "mbwp-front"
+}

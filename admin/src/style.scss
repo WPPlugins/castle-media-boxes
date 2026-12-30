@@ -1,0 +1,2343 @@
+// Panel styles. The settings use @wordpress/components; this file only lays them out.
+
+#mbwp-app {
+	--mbwp-border: #dcdcde;
+	--mbwp-muted: #646970;
+	margin-top: 12px;
+}
+
+.mbwp-help {
+	color: var(--mbwp-muted);
+	font-size: 12px;
+	margin: 0;
+}
+
+// ---------------------------------------------------------------- list
+
+.mbwp-list__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 16px;
+	margin-bottom: 16px;
+
+	h1 {
+		margin: 0;
+		padding: 0;
+		font-size: 23px;
+		font-weight: 400;
+		white-space: nowrap;
+	}
+}
+
+.mbwp-list__tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-inline-start: auto;
+
+	.components-button.has-icon.has-text {
+		gap: 6px;
+		padding-inline: 14px 16px;
+	}
+}
+
+.mbwp-list .components-notice {
+	margin: 0 0 16px;
+
+	p {
+		margin: 0 0 4px;
+	}
+}
+
+.mbwp-list__search {
+	max-width: 320px;
+	margin-bottom: 16px;
+}
+
+// The grids as cards: the first picture, the name, what it shows, the shortcode and a menu (SPEC 8.7).
+.mbwp-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mbwp-card {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	overflow: hidden;
+	border: 1px solid var(--mbwp-border);
+	border-radius: 4px;
+	background: #fff;
+	transition: border-color 0.15s ease-out, box-shadow 0.15s ease-out;
+
+	&:hover {
+		border-color: #8c8f94;
+		box-shadow: 0 1px 2px rgb(0 0 0 / 5%), 0 6px 16px -8px rgb(0 0 0 / 18%);
+	}
+
+	&:focus-within {
+		border-color: var(--wp-admin-theme-color, #2271b1);
+	}
+}
+
+.mbwp-card__thumb {
+	display: block;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	background: #f0f0f1;
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.mbwp-sketch {
+		height: 100%;
+		aspect-ratio: auto;
+		padding: 12px;
+		box-sizing: border-box;
+	}
+}
+
+.mbwp-card:hover .mbwp-card__thumb img {
+	transform: scale(1.03);
+}
+
+// The first three pictures: one large, two stacked beside it.
+.mbwp-card__photos {
+	display: grid;
+	gap: 2px;
+	height: 100%;
+
+	&.is-2 {
+		grid-template-columns: 2fr 1fr;
+	}
+
+	&.is-3 {
+		grid-template-columns: 2fr 1fr;
+		grid-template-rows: 1fr 1fr;
+
+		img:first-child {
+			grid-row: span 2;
+		}
+	}
+
+	img {
+		min-width: 0;
+		min-height: 0;
+	}
+}
+
+.mbwp-card__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 4px;
+	padding: 12px 14px 12px;
+}
+
+.mbwp-card__name {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.35;
+
+	a {
+		color: #1e1e1e;
+		text-decoration: none;
+
+		&:hover {
+			color: var(--wp-admin-theme-color, #2271b1);
+		}
+
+		// The whole card opens the grid; the link keeps its own focus ring.
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+		}
+	}
+}
+
+.mbwp-card {
+	position: relative;
+}
+
+.mbwp-card__meta {
+	margin: 0;
+	color: var(--mbwp-muted);
+	font-size: 12px;
+}
+
+.mbwp-card__foot {
+	position: relative; // above the card-wide link
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: auto;
+	padding-top: 10px;
+
+	code {
+		overflow: hidden;
+		padding: 3px 6px;
+		font-size: 12px;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}
+
+.mbwp-card__more {
+	margin-inline-start: auto;
+}
+
+.mbwp-empty {
+	max-width: 520px;
+	padding: 40px;
+	background: #fff;
+	border: 1px solid var(--mbwp-border);
+
+	h2 {
+		margin-top: 0;
+	}
+
+	p {
+		color: var(--mbwp-muted);
+		margin-bottom: 20px;
+	}
+}
+
+// ---------------------------------------------------------------- editor
+
+.mbwp-editor__bar {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+	padding: 8px 12px;
+	background: #fff;
+	border: 1px solid var(--mbwp-border);
+}
+
+.mbwp-editor__title {
+	flex: 1 1 240px;
+	max-width: 420px;
+
+	input {
+		font-size: 15px !important; // components set an inline-level size; the name reads as a heading here.
+		font-weight: 600;
+	}
+}
+
+.mbwp-editor__history {
+	display: flex;
+	gap: 2px;
+}
+
+// Snackbar after a bulk change (template, card style), with Undo. Centered at the bottom of the screen.
+.mbwp-toast {
+	position: fixed;
+	bottom: 24px;
+	left: 50%;
+	z-index: 100000;
+	transform: translateX(-50%);
+}
+
+.mbwp-editor__bar-end {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-inline-start: auto;
+}
+
+.mbwp-editor__state {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	color: var(--mbwp-muted);
+	font-size: 13px;
+	white-space: nowrap;
+
+	.dashicon {
+		color: #008a20;
+	}
+
+	// A dot before "Unsaved changes", in the admin color.
+	&.is-dirty::before {
+		content: '';
+		width: 8px;
+		height: 8px;
+		margin-inline-end: 6px;
+		border-radius: 50%;
+		background: var(--wp-admin-theme-color, #2271b1);
+	}
+}
+
+.mbwp-embed {
+	width: min(300px, calc(100vw - 64px)); // a phone is narrower than the popover's own width
+	padding: 12px 14px;
+
+	p {
+		margin: 0 0 8px;
+	}
+}
+
+.mbwp-embed__or {
+	color: var(--mbwp-muted, #646970);
+	font-size: 12px;
+}
+
+.mbwp-embed__code {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+
+	code {
+		padding: 4px 6px;
+	}
+}
+
+.mbwp-editor__notice {
+	margin: 12px 0 0 !important;
+}
+
+.mbwp-editor__body {
+	display: grid;
+	grid-template-columns: minmax(320px, 420px) 1fr;
+	gap: 16px;
+	margin-top: 16px;
+	align-items: start;
+}
+
+.mbwp-editor__settings {
+	background: #fff;
+	border: 1px solid var(--mbwp-border);
+	position: sticky;
+	top: 46px;
+	max-height: calc(100vh - 80px);
+	overflow: auto;
+}
+
+.mbwp-tabs {
+	// Holds the visually hidden labels of the controls. Without it they hang from #wpbody at their place deep in
+	// this scrolling column, and the whole page grows to that height (an empty gray area under the editor).
+	position: relative;
+}
+
+.mbwp-tabs .components-tab-panel__tabs {
+	flex-wrap: nowrap;
+	justify-content: space-between; // little padding, the spare room goes between: longer labels (Spanish) still fit
+	overflow-x: auto;
+	border-bottom: 1px solid var(--mbwp-border);
+	position: sticky;
+	top: 0;
+	background: #fff;
+	z-index: 1;
+}
+
+.mbwp-tabs .components-tab-panel__tabs-item {
+	padding: 0 4px;
+	height: 44px;
+	flex: 0 0 auto;
+	font-size: 13px;
+}
+
+.mbwp-section {
+	margin: 0;
+	padding: 20px 16px;
+	border: 0;
+	border-bottom: 1px solid #f0f0f1;
+	min-width: 0;
+}
+
+// A section heading reads one step above the 11px uppercase control labels of @wordpress/components.
+// Floated, so the legend sits inside the fieldset's padding instead of on its top edge: more room above the
+// heading than below it.
+.mbwp-section__title {
+	float: left;
+	width: 100%;
+	padding: 0;
+	margin-bottom: 14px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: #1e1e1e;
+}
+
+.mbwp-section__body {
+	clear: both;
+	display: grid;
+	gap: 16px;
+}
+
+.mbwp-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+}
+
+.mbwp-checks {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px 12px;
+}
+
+.mbwp-templates {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+// ---------------------------------------------------------------- media picker and item editor (SPEC 8.3)
+
+.mbwp-media {
+	display: grid;
+	gap: 10px;
+}
+
+.mbwp-media__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.mbwp-media__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+	gap: 6px;
+	margin: 0;
+
+	li {
+		position: relative;
+		margin: 0;
+		aspect-ratio: 1;
+		cursor: grab;
+
+		&.is-dragging {
+			opacity: 0.4;
+		}
+	}
+}
+
+.mbwp-media__tile {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	border-radius: 2px;
+	background: #f0f0f1;
+	cursor: pointer;
+	overflow: hidden;
+
+	&:focus-visible {
+		outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+		outline-offset: 2px;
+	}
+
+	&[aria-pressed="true"] {
+		outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+		outline-offset: 2px;
+
+		img {
+			opacity: 0.85;
+		}
+	}
+}
+
+.mbwp-media__list img,
+.mbwp-media__ph,
+.mbwp-item img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.mbwp-media__video::after {
+	content: "\f522";
+	font-family: dashicons;
+	position: absolute;
+	inset-block-end: 2px;
+	inset-inline-start: 4px;
+	color: #fff;
+	text-shadow: 0 1px 2px rgb(0 0 0 / 60%);
+}
+
+// An item with its own settings: a dot in the admin color, with a white ring so it reads on any photo.
+.mbwp-media__edited {
+	position: absolute;
+	top: 4px;
+	inset-inline-end: 4px;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--wp-admin-theme-color, #2271b1);
+	box-shadow: 0 0 0 2px #fff;
+}
+
+.mbwp-media__remove.components-button {
+	position: absolute;
+	top: 2px;
+	inset-inline-end: 2px;
+	min-width: 0;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	background: rgb(255 255 255 / 92%);
+	border-radius: 50%;
+}
+
+// One item
+.mbwp-item {
+	display: grid;
+	gap: 14px;
+	padding: 12px;
+	border: 1px solid var(--wp-admin-theme-color, #2271b1);
+	border-radius: 2px;
+	background: #f6f7f7;
+}
+
+.mbwp-item__head {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+
+	> img,
+	> .mbwp-media__ph {
+		flex: none;
+		width: 40px;
+		height: 40px;
+		margin-inline-end: 6px;
+		border-radius: 2px;
+	}
+}
+
+.mbwp-item__name {
+	display: grid;
+	flex: 1;
+	min-width: 0;
+
+	strong {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	span {
+		color: var(--mbwp-muted);
+		font-size: 12px;
+	}
+}
+
+.mbwp-item__size {
+	margin: 0;
+	padding: 0;
+	border: 0;
+
+	legend {
+		margin-bottom: 8px;
+		padding: 0;
+		font-size: 11px;
+		font-weight: 500;
+		line-height: 1.4;
+		text-transform: uppercase;
+	}
+}
+
+.mbwp-item__sizes {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 6px;
+
+	.components-button {
+		flex-direction: column;
+		justify-content: center;
+		gap: 4px;
+		height: auto;
+		padding: 6px 4px;
+	}
+}
+
+// A small drawing of the cell: 1 unit = 8px.
+.mbwp-item__shape {
+	display: block;
+	width: calc(var(--c) * 8px + (var(--c) - 1) * 2px);
+	height: calc(var(--r) * 8px + (var(--r) - 1) * 2px);
+	border: 1.5px solid currentcolor;
+	border-radius: 1px;
+}
+
+.mbwp-item__gallery {
+	display: grid;
+	gap: 8px;
+	justify-items: start;
+}
+
+.mbwp-item__label {
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.mbwp-item__thumbs {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+	gap: 6px;
+	width: 100%;
+	margin: 0;
+
+	li {
+		position: relative;
+		margin: 0;
+		aspect-ratio: 1;
+	}
+}
+
+.mbwp-item__foot {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 8px;
+	padding-top: 10px;
+	border-top: 1px solid var(--mbwp-border);
+}
+
+// ---------------------------------------------------------------- preview
+
+.mbwp-preview {
+	min-width: 0;
+	background: #fff;
+	border: 1px solid var(--mbwp-border);
+}
+
+.mbwp-preview__bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	padding: 6px 12px;
+	border-bottom: 1px solid var(--mbwp-border);
+}
+
+// Edit | Try: one segmented control.
+// Two-way switches: the preview's Edit | Try and the start screen's "With your content | From an example".
+.mbwp-preview__mode,
+.mbwp-start__mode {
+	display: inline-flex;
+	padding: 2px;
+	border-radius: 4px;
+	background: #f0f0f1;
+
+	.components-button {
+		min-width: 52px;
+		justify-content: center;
+		gap: 4px;
+		padding-inline: 8px;
+
+		.dashicon {
+			font-size: 16px;
+			width: 16px;
+			height: 16px;
+		}
+		border-radius: 3px;
+		color: #1e1e1e;
+		box-shadow: none;
+
+		&.is-pressed {
+			background: #fff;
+			color: #1e1e1e;
+			font-weight: 600;
+			box-shadow: 0 1px 2px rgb(0 0 0 / 12%);
+		}
+
+		&.is-pressed:hover:not(:disabled) {
+			background: #fff;
+			color: #1e1e1e;
+		}
+	}
+}
+
+.mbwp-preview__hint {
+	flex: 1 1 160px;
+	min-width: 0;
+	color: #3c434a;
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+.mbwp-preview__devices {
+	display: inline-flex;
+	margin-inline-start: auto;
+	border: 1px solid #1e1e1e;
+	border-radius: 2px;
+
+	.components-button {
+		border-radius: 0;
+	}
+}
+
+.mbwp-preview__title {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	font-weight: 600;
+
+	.components-spinner {
+		margin: 0 0 0 8px;
+	}
+}
+
+.mbwp-preview__error {
+	margin: 0;
+}
+
+.mbwp-preview__count {
+	font-weight: 400;
+	color: var(--mbwp-muted);
+}
+
+.mbwp-preview__stage {
+	height: calc(100vh - 190px);
+	min-height: 480px;
+	overflow: hidden;
+	background: #f6f7f7;
+
+	iframe {
+		display: block;
+		background: #fff;
+		border: 0;
+		transform-origin: 0 0;
+	}
+}
+
+@media (max-width: 960px) {
+	.mbwp-editor__body {
+		grid-template-columns: 1fr;
+	}
+
+	.mbwp-editor__settings {
+		position: static;
+		max-height: none;
+	}
+}
+
+// ---------------------------------------------------------------- card
+
+.mbwp-styles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+	gap: 8px;
+}
+
+// One card style in the gallery: a drawing of the card (StyleThumb) on a light canvas, and its name.
+.mbwp-style {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+	padding: 8px 8px 6px;
+	border: 1px solid var(--mbwp-border);
+	border-radius: 2px;
+	background: #f6f7f7;
+	color: #1e1e1e;
+	font: inherit;
+	cursor: pointer;
+
+	&:hover {
+		border-color: #8c8f94;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+		outline-offset: 1px;
+	}
+
+	&[aria-pressed="true"] {
+		border-color: var(--wp-admin-theme-color, #2271b1);
+		box-shadow: inset 0 0 0 1px var(--wp-admin-theme-color, #2271b1);
+		background: #fff;
+
+		.mbwp-style__name {
+			font-weight: 600;
+		}
+	}
+}
+
+// Under the styles when "Custom" is chosen: what the custom card started from (SPEC 8.7).
+.mbwp-style-state {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: 12px 0 0;
+	padding: 10px 12px;
+	border-radius: 2px;
+	background: #f0f6fc;
+	color: #1e1e1e;
+
+	p {
+		flex: 1 1 180px;
+		margin: 0;
+		font-size: 13px;
+		line-height: 1.45;
+	}
+}
+
+.mbwp-style {
+	position: relative;
+
+	&[aria-pressed="true"]::after {
+		content: "";
+		position: absolute;
+		top: -7px;
+		inset-inline-end: -7px;
+		width: 18px;
+		height: 18px;
+		border-radius: 50%;
+		background: var(--wp-admin-theme-color, #2271b1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='3' d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat;
+	}
+
+	&.is-base {
+		border-style: dashed;
+		border-color: #8c8f94;
+		background: #fff;
+	}
+}
+
+// "Custom": no drawing of a card, a settings mark on the same canvas.
+.mbwp-style__custom-art {
+	display: grid;
+	place-items: center;
+	min-height: 100%;
+	aspect-ratio: 1; // about as tall as a drawn card
+	border: 1px dashed #c3c4c7;
+	border-radius: 2px;
+	background: #fff;
+	color: #50575e;
+
+	.dashicon {
+		width: 28px;
+		height: 28px;
+		font-size: 28px;
+	}
+}
+
+.mbwp-style--custom {
+	grid-template-rows: 1fr auto;
+
+	&[aria-pressed="true"] .mbwp-style__custom-art {
+		border-color: var(--wp-admin-theme-color, #2271b1);
+		color: var(--wp-admin-theme-color, #2271b1);
+	}
+}
+
+.mbwp-style__tag {
+	justify-self: center;
+	padding: 1px 6px;
+	border-radius: 2px;
+	background: #f0f0f1;
+	color: #3c434a;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.mbwp-style__name {
+	font-size: 12px;
+	line-height: 1.3;
+	text-align: center;
+}
+
+.mbwp-thumb {
+	display: block;
+	overflow: hidden;
+	border-radius: var(--r);
+	background: var(--surface);
+	color: var(--ink);
+	text-align: start;
+
+	&.is-center {
+		text-align: center;
+	}
+
+	&.has-shadow {
+		box-shadow: 0 1px 2px rgb(0 0 0 / 8%), 0 4px 10px -4px rgb(0 0 0 / 22%);
+	}
+}
+
+.mbwp-thumb__media {
+	position: relative;
+	display: block;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	border-radius: inherit;
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.mbwp-thumb--card .mbwp-thumb__media {
+	border-radius: 0;
+}
+
+.mbwp-thumb__blank {
+	display: block;
+	height: 100%;
+	background: linear-gradient(135deg, #dcdcde, #a7aaad);
+}
+
+.mbwp-thumb__body {
+	display: grid;
+	gap: 1px;
+	padding: 5px 6px 6px;
+}
+
+.mbwp-thumb--plain .mbwp-thumb__body {
+	padding-inline: 1px;
+}
+
+.mbwp-thumb__over {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: 1px;
+	padding: 6px;
+	background: color-mix(in srgb, var(--veil) calc(var(--veil-alpha) * 100%), transparent);
+	color: #fff;
+}
+
+.mbwp-thumb--overlay .mbwp-thumb__over {
+	background: linear-gradient(to top, color-mix(in srgb, var(--veil) calc(var(--veil-alpha) * 100%), transparent), transparent 80%);
+}
+
+.mbwp-thumb--hover .mbwp-thumb__over {
+	justify-content: center;
+}
+
+.mbwp-thumb--caption .mbwp-thumb__over {
+	inset: auto 0 0;
+	padding: 4px 6px;
+}
+
+.mbwp-thumb__label {
+	font-size: 9px;
+	line-height: 1.3;
+	opacity: 0.7;
+
+	&.is-caps {
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+}
+
+.mbwp-thumb__title {
+	overflow: hidden;
+	font-size: 11px;
+	font-weight: var(--weight);
+	line-height: 1.25;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+// Foldable sections (Fold.js): headings match .mbwp-section__title.
+.mbwp-fold.components-panel__body {
+	border-top: 0;
+	border-bottom: 1px solid #f0f0f1;
+
+	> .components-panel__body-title .components-panel__body-toggle {
+		padding: 16px;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	&.is-opened {
+		padding-bottom: 20px;
+	}
+
+	&.is-opened > .mbwp-section__body {
+		padding-top: 4px;
+	}
+}
+
+.mbwp-saved {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mbwp-saved__item {
+	position: relative;
+	display: grid;
+	margin: 0;
+}
+
+// Delete sits on the drawing's corner, white so it reads on any photo.
+.mbwp-saved__delete.components-button {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	min-width: 24px;
+	height: 24px;
+	padding: 0;
+	justify-content: center;
+	border-radius: 50%;
+	background: rgb(255 255 255 / 92%);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+	color: #1e1e1e;
+
+	&:hover {
+		color: #b32d2e;
+	}
+}
+
+// Card tab: heads the settings that do not belong to a card style (labels on the image, button).
+.mbwp-group-head {
+	padding: 28px 16px 12px;
+	border-top: 8px solid #f6f7f7;
+	border-bottom: 1px solid #f0f0f1;
+
+	h3 {
+		margin: 0 0 4px;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.mbwp-help {
+		margin: 0;
+	}
+}
+
+// Inside "Custom", after the folds: same padding and rule as a fold, title as a fold title.
+.mbwp-save-style {
+	padding: 16px;
+	border-bottom: 1px solid #f0f0f1;
+
+	.mbwp-help {
+		margin: 8px 0 0;
+	}
+}
+
+.mbwp-save-style__title {
+	margin: 0 0 12px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.mbwp-save-style__row {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+
+	.components-base-control {
+		flex: 1;
+	}
+}
+
+.mbwp-order {
+	margin: 0;
+	list-style: none;
+
+	li {
+		display: flex;
+		align-items: center;
+		gap: 2px;
+		margin: 0 0 4px;
+		padding: 2px 4px 2px 10px;
+		background: #f6f7f7;
+		border-radius: 2px;
+
+		span {
+			flex: 1;
+		}
+
+		&.is-hidden > span {
+			color: var(--mbwp-muted);
+		}
+	}
+}
+
+.mbwp-order__off {
+	margin-inline-start: 8px;
+	font-size: 12px;
+	font-style: normal;
+}
+
+.mbwp-color__toggle.components-button {
+	display: flex;
+	width: 100%;
+	height: auto;
+	min-height: 40px;
+	gap: 10px;
+	padding: 6px 10px;
+	text-align: start;
+	border: 1px solid #949494;
+	border-radius: 2px;
+
+	.component-color-indicator {
+		flex: none;
+		width: 22px;
+		height: 22px;
+
+		&.is-empty {
+			background: repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 50% / 10px 10px;
+		}
+	}
+}
+
+.mbwp-color__label {
+	display: grid;
+	flex: 1;
+}
+
+.mbwp-color__help {
+	color: var(--mbwp-muted);
+	font-size: 12px;
+}
+
+.mbwp-color__value {
+	color: var(--mbwp-muted);
+	font-family: monospace;
+	font-size: 12px;
+	text-transform: uppercase;
+}
+
+.mbwp-color__popover {
+	width: 260px;
+	padding: 16px;
+}
+
+// ---------------------------------------------------------------- more query settings (QueryMore.js, SPEC 4.1)
+
+.mbwp-rules,
+.mbwp-fallback {
+	display: grid;
+	gap: 8px;
+	justify-items: start;
+}
+
+.mbwp-rules > *,
+.mbwp-rule {
+	width: 100%;
+}
+
+.mbwp-rules__label {
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.mbwp-rule {
+	display: grid;
+	gap: 10px;
+	justify-items: start;
+	margin: 0;
+	padding: 12px;
+	border: 1px solid var(--mbwp-border);
+	border-radius: 2px;
+
+	> .components-base-control,
+	> .mbwp-row {
+		width: 100%;
+	}
+}
+
+.mbwp-fallback__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+
+	img,
+	.mbwp-media__ph {
+		width: 40px;
+		height: 40px;
+		object-fit: cover;
+		border-radius: 2px;
+	}
+
+	.mbwp-help {
+		flex: 1;
+	}
+}
+
+// ---------------------------------------------------------------- picture choices (Tiles.js, SPEC 8.7)
+
+.mbwp-tiles {
+	margin: 0 0 16px;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+// Reads like the 11px uppercase labels of @wordpress/components.
+.mbwp-tiles__label {
+	margin-bottom: 8px;
+	padding: 0;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.mbwp-tiles__grid {
+	display: grid;
+	grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+	gap: 8px;
+}
+
+.mbwp-tile {
+	position: relative;
+	display: grid;
+	align-content: start;
+	gap: 6px;
+	padding: 6px 6px 7px;
+	border: 1px solid var(--mbwp-border);
+	border-radius: 4px;
+	background: #f6f7f7;
+	color: #1e1e1e;
+	cursor: pointer;
+	transition: border-color 0.15s ease-out, background-color 0.15s ease-out;
+
+	&:hover {
+		border-color: #8c8f94;
+		background: #fff;
+	}
+
+	&:has(:focus-visible) {
+		outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+		outline-offset: 1px;
+	}
+
+	&.is-checked {
+		border-color: var(--wp-admin-theme-color, #2271b1);
+		box-shadow: inset 0 0 0 1px var(--wp-admin-theme-color, #2271b1);
+		background: #fff;
+
+		.mbwp-tile__name {
+			font-weight: 600;
+		}
+	}
+}
+
+// The radio stays in the accessibility tree and takes the keyboard; the tile shows its state.
+.mbwp-tile__input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.mbwp-tile__art {
+	display: block;
+	pointer-events: none;
+}
+
+.mbwp-tile__name {
+	font-size: 12px;
+	line-height: 1.3;
+	text-align: center;
+	text-wrap: balance;
+}
+
+.mbwp-tile__note {
+	margin-top: -3px;
+	color: var(--mbwp-muted);
+	font-size: 11px;
+	line-height: 1.35;
+	text-align: center;
+	text-wrap: balance;
+}
+
+// ---- layout drawings
+
+.mbwp-sketch {
+	display: grid;
+	aspect-ratio: 4 / 3;
+	gap: 2px;
+	overflow: hidden;
+	border-radius: 2px;
+}
+
+.mbwp-sketch__cell {
+	display: block;
+	min-width: 0;
+	min-height: 0;
+	border-radius: 1px;
+	background: #c3c4c7 center / cover no-repeat;
+
+	&.is-blank {
+		background-color: color-mix(in srgb, #8c8f94 calc(30% + var(--tone) * 18%), #f0f0f1);
+	}
+}
+
+.mbwp-sketch--grid {
+	grid-template-columns: repeat(var(--cols, 3), 1fr);
+	grid-template-rows: repeat(2, 1fr);
+}
+
+// Cards with text below the photo: the photo takes the top, a line of "text" sits under it.
+.mbwp-sketch.has-text {
+	row-gap: 4px;
+
+	.mbwp-sketch__cell {
+		position: relative;
+		background-size: 100% 74%;
+		background-position: top;
+		background-color: transparent;
+
+		&::after {
+			content: '';
+			position: absolute;
+			inset-inline-start: 0;
+			bottom: 2px;
+			width: 70%;
+			height: 3px;
+			border-radius: 2px;
+			background: #8c8f94;
+		}
+	}
+}
+
+.mbwp-sketch--masonry {
+	grid-template-columns: repeat(3, 1fr);
+	grid-auto-rows: 1fr;
+	grid-template-rows: repeat(12, 1fr);
+	grid-auto-flow: column dense;
+}
+
+// ---- hover effect drawings: they play while their tile is hovered or focused
+
+.mbwp-hover {
+	position: relative;
+	display: block;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	border-radius: 2px;
+	background: #c3c4c7;
+	perspective: 300px;
+}
+
+.mbwp-hover__img {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(135deg, #dcdcde, #a7aaad) center / cover no-repeat;
+	transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mbwp-hover__veil {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: flex-end;
+	padding: 6px;
+	background: linear-gradient(to top, rgb(12 14 18 / 72%), rgb(12 14 18 / 30%));
+	color: #fff;
+	transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.35s cubic-bezier(0.22, 1, 0.36, 1), backdrop-filter 0.35s ease-out;
+}
+
+.mbwp-hover__title {
+	overflow: hidden;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+// At rest
+.mbwp-hover.is-zoom-out .mbwp-hover__img { transform: scale(1.14); }
+.mbwp-hover.is-color .mbwp-hover__img { filter: grayscale(1); }
+.mbwp-hover--overlay .mbwp-hover__veil { opacity: 0; }
+.mbwp-hover.is-slide-up .mbwp-hover__veil { transform: translateY(100%); opacity: 1; }
+.mbwp-hover.is-slide-down .mbwp-hover__veil { transform: translateY(-100%); opacity: 1; }
+.mbwp-hover.is-slide-left .mbwp-hover__veil { transform: translateX(100%); opacity: 1; }
+.mbwp-hover.is-slide-right .mbwp-hover__veil,
+.mbwp-hover.is-direction .mbwp-hover__veil { transform: translateX(-100%); opacity: 1; }
+.mbwp-hover.is-reveal .mbwp-hover__veil { clip-path: inset(100% 0 0); opacity: 1; }
+.mbwp-hover--overlay.is-zoom .mbwp-hover__veil { transform: scale(0.8); }
+.mbwp-hover--overlay.is-blur .mbwp-hover__veil { backdrop-filter: blur(0); }
+
+// Played
+.mbwp-tile:is(:hover, :has(:focus-visible)) {
+	.mbwp-hover--image.is-zoom .mbwp-hover__img { transform: scale(1.14); }
+	.mbwp-hover.is-zoom-out .mbwp-hover__img { transform: scale(1); }
+	.mbwp-hover.is-grayscale .mbwp-hover__img { filter: grayscale(1); }
+	.mbwp-hover.is-color .mbwp-hover__img { filter: grayscale(0); }
+	.mbwp-hover--image.is-blur .mbwp-hover__img { filter: blur(3px); }
+	.mbwp-hover.is-tilt .mbwp-hover__img { transform: rotateX(8deg) rotateY(-12deg) scale(1.04); }
+	.mbwp-hover--overlay .mbwp-hover__veil { opacity: 1; transform: none; clip-path: inset(0); }
+	.mbwp-hover--overlay.is-blur .mbwp-hover__veil { backdrop-filter: blur(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mbwp-hover__img,
+	.mbwp-hover__veil {
+		transition: none;
+	}
+}
+
+// ---------------------------------------------------------------- start screen (StartScreen.js, SPEC 8.7)
+
+.mbwp-start {
+	max-width: 880px;
+
+	&.is-examples {
+		max-width: 1440px;
+	}
+}
+
+.mbwp-start__mode {
+	margin-inline-start: auto;
+	background: #dcdcde; // on the admin's gray, not the preview's white
+}
+
+// SPEC 14: the examples list on the left, the chosen one live on the right.
+.mbwp-gallery {
+	display: grid;
+	grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+	gap: 20px;
+	align-items: start;
+}
+
+.mbwp-gallery__side {
+	position: sticky;
+	top: 46px;
+	max-height: calc(100vh - 80px);
+	overflow-y: auto;
+	padding: 16px;
+	border: 1px solid var(--mbwp-border);
+	background: #fff;
+}
+
+.mbwp-gallery__kinds {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 14px;
+}
+
+.mbwp-gallery__list {
+	display: grid;
+	gap: 6px;
+	margin: 0 0 12px;
+	list-style: none;
+
+	li {
+		margin: 0;
+	}
+}
+
+.mbwp-example {
+	display: grid;
+	grid-template-columns: 72px 1fr;
+	gap: 12px;
+	align-items: center;
+	width: 100%;
+	padding: 8px;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	background: none;
+	color: #1e1e1e;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+
+	&:hover {
+		background: #f6f7f7;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+		outline-offset: 1px;
+	}
+
+	&[aria-pressed="true"] {
+		border-color: var(--wp-admin-theme-color, #2271b1);
+		background: #f0f6fc;
+	}
+}
+
+// The example's first four pictures, 2 by 2.
+.mbwp-example__art {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2px;
+	overflow: hidden;
+	border-radius: 3px;
+
+	img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 1;
+		object-fit: cover;
+	}
+}
+
+.mbwp-example__text {
+	display: grid;
+	gap: 2px;
+	min-width: 0;
+}
+
+.mbwp-example__name {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.mbwp-example__about {
+	display: -webkit-box;
+	overflow: hidden;
+	color: var(--mbwp-muted);
+	font-size: 12px;
+	line-height: 1.4;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+.mbwp-gallery__main {
+	display: grid;
+	gap: 12px;
+	min-width: 0;
+
+	> .mbwp-help {
+		margin: 0;
+	}
+}
+
+.mbwp-gallery__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 20px;
+
+	h2 {
+		margin: 0 0 2px;
+		font-size: 18px;
+	}
+
+	p {
+		margin: 0;
+		color: var(--mbwp-muted);
+	}
+}
+
+@media (max-width: 960px) {
+	.mbwp-gallery {
+		grid-template-columns: 1fr;
+	}
+
+	.mbwp-gallery__side {
+		position: static;
+		max-height: none;
+	}
+
+	.mbwp-gallery__list {
+		grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	}
+}
+
+.mbwp-start__head {
+	display: flex;
+	flex-wrap: wrap; // on a phone the "With your content / From an example" switch drops to its own row
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 20px;
+
+	@media (max-width: 600px) {
+		h1 {
+			white-space: nowrap;
+		}
+
+		.mbwp-start__mode {
+			display: flex;
+			flex: 1 0 100%;
+
+			.components-button {
+				flex: 1;
+				justify-content: center;
+			}
+		}
+	}
+
+	h1 {
+		margin: 0;
+		padding: 0;
+		font-size: 23px;
+		font-weight: 400;
+		line-height: 1.3;
+	}
+}
+
+.mbwp-start__body {
+	padding: 24px;
+	border: 1px solid var(--mbwp-border);
+	background: #fff;
+
+	.mbwp-tiles {
+		margin-bottom: 28px;
+	}
+
+	// Here the questions are the page's headings.
+	.mbwp-tiles__label {
+		margin-bottom: 12px;
+		font-size: 14px;
+		font-weight: 600;
+		text-transform: none;
+	}
+}
+
+.mbwp-start__types .mbwp-tile {
+	grid-template-columns: auto 1fr;
+	align-items: center;
+	gap: 2px 12px;
+	padding: 14px 16px;
+
+	.mbwp-tile__art {
+		grid-row: span 2;
+		color: var(--wp-admin-theme-color, #2271b1);
+
+		.dashicon {
+			width: 28px;
+			height: 28px;
+			font-size: 28px;
+		}
+	}
+
+	.mbwp-tile__name,
+	.mbwp-tile__note {
+		margin: 0;
+		text-align: start;
+	}
+
+	.mbwp-tile__name {
+		font-size: 14px;
+	}
+}
+
+.mbwp-start__looks .mbwp-tile {
+	padding: 8px 8px 10px;
+
+	.mbwp-tile__name {
+		font-size: 13px;
+	}
+}
+
+.mbwp-start__go {
+	display: flex;
+	justify-content: flex-end;
+	padding-top: 20px;
+	border-top: 1px solid #f0f0f1;
+}
+
+@media (max-width: 782px) {
+	.mbwp-start__body {
+		padding: 16px;
+	}
+
+	.mbwp-start__types .mbwp-tiles__grid,
+	.mbwp-start__looks .mbwp-tiles__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.mbwp-start__types .mbwp-tiles__grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+// ---- compact tiles (hover effects): smaller names, tighter padding
+.mbwp-tiles.is-compact {
+	.mbwp-tiles__grid {
+		gap: 6px;
+	}
+
+	.mbwp-tile {
+		gap: 4px;
+		padding: 4px 4px 5px;
+	}
+
+	.mbwp-tile__name {
+		font-size: 11px;
+	}
+}
+
+.mbwp-help--warn {
+	color: #8a2424;
+}
+
+// ---- light or dark
+.mbwp-theme {
+	display: flex;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	border-radius: 2px;
+	background: #fff;
+	box-shadow: inset 0 0 0 1px #dcdcde;
+
+	&.is-dark {
+		background: #14161a;
+	}
+}
+
+.mbwp-theme__half {
+	display: flex;
+	flex: 1;
+	justify-content: center;
+	overflow: hidden;
+
+	&.is-light {
+		background: #fff;
+	}
+
+	&.is-dark {
+		background: #14161a;
+	}
+
+	.mbwp-theme__card {
+		width: 120%;
+		flex: none;
+	}
+
+	&.is-light .mbwp-theme__card {
+		margin-inline-start: 40%;
+	}
+
+	&.is-dark .mbwp-theme__card {
+		margin-inline-end: 40%;
+	}
+}
+
+.mbwp-theme__card {
+	display: grid;
+	grid-template-rows: 1fr auto;
+	gap: 4px;
+	width: 62%;
+	margin: 12% auto;
+	padding: 3px 3px 5px;
+	border-radius: 3px;
+
+	&.is-light {
+		background: #fff;
+		box-shadow: 0 1px 3px rgb(0 0 0 / 16%);
+	}
+
+	&.is-dark {
+		background: #22262d;
+
+		.mbwp-theme__line {
+			background: #a7aaad;
+		}
+	}
+}
+
+.mbwp-theme__img {
+	border-radius: 2px;
+	background: #c3c4c7 center / cover no-repeat;
+}
+
+.mbwp-theme__line {
+	width: 60%;
+	height: 3px;
+	border-radius: 2px;
+	background: #50575e;
+}
+
+// ---- filter look
+.mbwp-fsk {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	height: 40px;
+	border-radius: 2px;
+	background: #fff;
+	box-shadow: inset 0 0 0 1px #f0f0f1;
+
+	i {
+		width: 22%;
+		height: 10px;
+		border-radius: 6px;
+		background: #dcdcde;
+
+		&.is-on {
+			background: #1e1e1e;
+		}
+	}
+
+	&.is-tabs {
+		align-items: flex-end;
+		padding-bottom: 10px;
+
+		i {
+			height: 4px;
+			border-radius: 0;
+			background: #dcdcde;
+
+			&.is-on {
+				height: 4px;
+				background: #1e1e1e;
+			}
+		}
+	}
+}
+
+.mbwp-fsk__box {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 70%;
+	height: 16px;
+	padding: 0 5px;
+	border: 1px solid #8c8f94;
+	border-radius: 3px;
+	box-sizing: border-box;
+
+	i {
+		width: 50%;
+		height: 3px;
+		border-radius: 2px;
+		background: #8c8f94;
+	}
+
+	b {
+		width: 5px;
+		height: 5px;
+		border-right: 1.5px solid #50575e;
+		border-bottom: 1.5px solid #50575e;
+		transform: translateY(-1px) rotate(45deg);
+	}
+}
+
+// ---- how items load
+.mbwp-lsk {
+	display: grid;
+	align-content: start;
+	gap: 4px;
+	aspect-ratio: 4 / 3;
+	padding: 5px;
+	overflow: hidden;
+	border-radius: 2px;
+	background: #fff;
+	box-shadow: inset 0 0 0 1px #f0f0f1;
+	box-sizing: border-box;
+}
+
+.mbwp-lsk__cells {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 3px;
+
+	i {
+		aspect-ratio: 4 / 3;
+		border-radius: 1px;
+		background: #c3c4c7;
+	}
+}
+
+.mbwp-lsk.is-scroll .mbwp-lsk__cells i:nth-child(n + 4) {
+	opacity: 0.45;
+}
+
+.mbwp-lsk__button {
+	justify-self: center;
+	width: 44%;
+	height: 7px;
+	border-radius: 4px;
+	background: #1e1e1e;
+}
+
+.mbwp-lsk__dots,
+.mbwp-lsk__pages {
+	display: flex;
+	justify-content: center;
+	gap: 3px;
+
+	i {
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
+		background: #8c8f94;
+	}
+}
+
+.mbwp-lsk__pages i {
+	width: 7px;
+	height: 7px;
+	background: #dcdcde;
+
+	&.is-on {
+		background: #1e1e1e;
+	}
+}
+
+// ---- the lightbox drawing: follows the lightbox settings
+.mbwp-lbs {
+	display: grid;
+	gap: 6px;
+	margin: 4px 0 20px;
+	padding: 8px 10px 10px;
+	border-radius: 4px;
+	background: #16181d;
+	color: #fff;
+}
+
+.mbwp-lbs__bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 18px;
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	opacity: 0.85;
+
+	.dashicon {
+		width: 16px;
+		height: 16px;
+		font-size: 16px;
+	}
+}
+
+.mbwp-lbs__buttons {
+	display: flex;
+	gap: 6px;
+}
+
+.mbwp-lbs__stage {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	gap: 6px;
+
+	.mbwp-lbs__arrow {
+		opacity: 0.6;
+	}
+}
+
+.mbwp-lbs__photo {
+	aspect-ratio: 16 / 9;
+	border-radius: 2px;
+	background: #50575e center / cover no-repeat;
+}
+
+.mbwp-lbs__caption {
+	display: flex;
+	justify-content: center;
+	min-height: 4px;
+
+	i {
+		width: 40%;
+		height: 4px;
+		border-radius: 2px;
+		background: rgb(255 255 255 / 55%);
+	}
+}
+
+.mbwp-lbs__thumbs {
+	display: flex;
+	justify-content: center;
+	gap: 3px;
+
+	i {
+		width: 22px;
+		height: 15px;
+		border-radius: 1px;
+		background: #50575e center / cover no-repeat;
+		opacity: 0.45;
+
+		&.is-on {
+			opacity: 1;
+			box-shadow: 0 0 0 1.5px #fff;
+		}
+	}
+}
+
+// Touch screens: a bigger delete target on saved styles.
+@media (pointer: coarse) {
+	.mbwp-saved__delete.components-button {
+		min-width: 32px;
+		height: 32px;
+	}
+}
+
+// ---------------------------------------------------------------- content tab (SPEC 8.7)
+
+// The source: three compact tiles with an icon, the same choice as on the start screen.
+.mbwp-source {
+	margin: 0;
+
+	// Up to four sources in a narrow column: the icon sits above the name, so every name fits (SPEC 4.3).
+	.mbwp-tile {
+		grid-template-columns: 1fr;
+		justify-items: center;
+		align-content: center;
+		gap: 4px;
+		padding: 10px 4px 8px;
+		min-width: 0;
+	}
+
+	.mbwp-tile__art {
+		color: var(--wp-admin-theme-color, #2271b1);
+	}
+
+	.mbwp-tile__name {
+		font-size: 13px;
+		text-align: center;
+		max-width: 100%;
+		overflow-wrap: anywhere;
+	}
+}
+
+// Categories as chips: All, or any number of them.
+.mbwp-terms {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.mbwp-terms__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.mbwp-term-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 32px;
+	padding: 0 12px;
+	border: 1px solid var(--mbwp-border);
+	border-radius: 16px;
+	background: #fff;
+	color: #1e1e1e;
+	font: inherit;
+	font-size: 13px;
+	cursor: pointer;
+	transition: border-color 0.15s ease-out, background-color 0.15s ease-out;
+
+	&:hover {
+		border-color: #8c8f94;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+		outline-offset: 1px;
+	}
+
+	&[aria-pressed="true"] {
+		border-color: var(--wp-admin-theme-color, #2271b1);
+		background: color-mix(in srgb, var(--wp-admin-theme-color, #2271b1) 8%, #fff);
+		box-shadow: inset 0 0 0 1px var(--wp-admin-theme-color, #2271b1);
+		font-weight: 600;
+	}
+}
+
+.mbwp-term-chip__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 1px rgb(0 0 0 / 12%);
+}
+
+.mbwp-term-chip__count {
+	color: var(--mbwp-muted);
+	font-size: 11px;
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+}
+
+// ---------------------------------------------------------------- the editor fills the window (SPEC 8.7)
+// On wide screens the page itself does not scroll: the top bar stays, the preview stays in view, and only the
+// settings column scrolls. Narrow screens keep the normal page scroll (one column).
+@media (min-width: 961px) {
+	body.mbwp-is-editing {
+		#wpbody-content {
+			padding-bottom: 0;
+		}
+
+		#wpfooter {
+			display: none;
+		}
+
+		.mbwp-editor {
+			display: flex;
+			flex-direction: column;
+			// The window minus the admin bar, the space above the app and a small margin below.
+			height: calc(100vh - var(--wp-admin--admin-bar--height, 32px) - 24px);
+			min-height: 520px;
+		}
+
+		.mbwp-editor__body {
+			flex: 1;
+			min-height: 0;
+			align-items: stretch;
+		}
+
+		.mbwp-editor__settings {
+			position: static;
+			max-height: none;
+			min-height: 0;
+			overflow: auto;
+			overscroll-behavior: contain;
+			scrollbar-gutter: stable;
+		}
+
+		.mbwp-preview {
+			display: flex;
+			flex-direction: column;
+			min-height: 0;
+		}
+
+		.mbwp-preview__stage {
+			flex: 1;
+			height: auto;
+			min-height: 0;
+		}
+	}
+}
+
+// ---------------------------------------------------------------- version 3 importer (V3Import.js, SPEC 13)
+
+.mbwp-v3 {
+	margin: 0 0 20px;
+	padding: 16px 20px;
+	border: 1px solid var(--mbwp-border);
+	border-radius: 4px;
+	background: #fff;
+
+	&.is-done {
+		padding-block: 10px;
+
+		h2 {
+			font-size: 13px;
+		}
+
+		.mbwp-v3__icon {
+			color: #008a20;
+		}
+	}
+
+	.components-notice {
+		margin: 14px 0 0;
+	}
+}
+
+.mbwp-v3__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 24px;
+
+	h2 {
+		margin: 0 0 4px;
+		font-size: 15px;
+		font-weight: 600;
+	}
+
+	p {
+		max-width: 68ch;
+		margin: 0;
+		color: var(--mbwp-muted);
+	}
+}
+
+.mbwp-v3__list {
+	margin-top: 16px;
+
+	table {
+		border-radius: 2px;
+	}
+
+	td,
+	th {
+		vertical-align: middle;
+	}
+
+	.check-column {
+		width: 2.2em;
+		padding-inline: 10px 0;
+	}
+}
+
+.mbwp-v3__title {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+}
+
+.mbwp-v3__icon {
+	flex: none;
+	width: 24px;
+	height: 24px;
+	margin-top: 1px;
+	font-size: 24px;
+	color: var(--wp-admin-theme-color, #2271b1);
+}
+
+.mbwp-v3__no {
+	color: var(--mbwp-muted);
+}
+
+.mbwp-v3__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 12px;
+
+	.mbwp-help {
+		max-width: 60ch;
+		margin: 0;
+	}
+}
+
+.mbwp-v3__results {
+	ul {
+		margin: 4px 0 0 1.2em;
+		list-style: disc;
+	}
+
+	li > ul {
+		margin-block: 2px 6px;
+		color: var(--mbwp-muted);
+	}
+}
+
+// SPEC 14: example grids. The offer in the empty list shows four of the pictures; once added, a bar at the top.
+.mbwp-examples {
+	&.is-offer {
+		display: grid;
+		gap: 16px;
+		margin-top: 28px;
+		padding-top: 24px;
+		border-top: 1px solid var(--mbwp-border);
+
+		h3 {
+			margin: 0 0 6px;
+			font-size: 14px;
+		}
+
+		p {
+			margin: 0 0 12px;
+		}
+	}
+
+	&.is-added {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px 14px;
+		margin: 0 0 20px;
+		padding: 12px 16px;
+		border: 1px solid var(--mbwp-border);
+		border-radius: 4px;
+		background: #fff;
+
+		p {
+			flex: 1 1 260px;
+			margin: 0;
+		}
+	}
+
+	.components-notice {
+		flex-basis: 100%;
+		margin: 0;
+	}
+}
+
+.mbwp-examples__peek {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 6px;
+
+	img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 1;
+		object-fit: cover;
+		border-radius: 2px;
+	}
+}
+
+.mbwp-examples__icon {
+	color: var(--wp-admin-theme-color, #2271b1);
+}
+
+.mbwp-examples__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+// The example gallery sits on the editor page (mbwp-is-editing) but not in its full-height column: its preview
+// gets a height of its own, or the iframe would size itself from its own content forever.
+body .mbwp-gallery .mbwp-preview {
+	display: block;
+
+	.mbwp-preview__stage {
+		flex: none;
+		height: calc(100vh - 250px);
+		min-height: 480px;
+	}
+}
+
+.mbwp-help code {
+	font-size: 11.5px;
+	padding: 1px 4px;
+	margin-block: 2px;
+	display: inline-block;
+}
+
+// SPEC 8.9: a filter on another taxonomy.
+.mbwp-more-filter {
+	display: grid;
+	gap: 12px;
+	padding: 12px;
+	border: 1px solid var(--mbwp-border);
+	border-radius: 4px;
+}
+.mbwp-more-filter__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+// SPEC 8.10: alt text and AI.
+.mbwp-alt {
+	display: grid;
+	gap: 8px;
+	justify-items: start;
+	> .components-base-control {
+		justify-self: stretch;
+	}
+}
+
+// Under the light / dark tiles (Layout tab).
+.mbwp-backdrop-toggle {
+	margin-top: 16px;
+}

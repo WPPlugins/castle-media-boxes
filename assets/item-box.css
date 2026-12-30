@@ -1,0 +1,19 @@
+/* "Media Boxes" box on the edit screen of a post. Uses the WordPress admin look. */
+.mbwp-box__intro {
+	margin-top: 0;
+	color: #50575e;
+}
+
+.mbwp-box label,
+.mbwp-box__label,
+.mbwp-box legend {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.mbwp-box .description {
+	display: block;
+	margin-top: 4px;
+}
+

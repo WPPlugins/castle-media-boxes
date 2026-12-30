@@ -1,0 +1,140 @@
+/* Media Boxes for WordPress: card parts the plugin adds to the engine markup (SPEC 8.2).
+   Only engine tokens (--mb-*), one class per selector, logical properties for RTL.
+
+   Contents
+     1. Chips: categories or meta placed on the image
+     2. Button
+     3. A color per category
+     4. A dark grid's own background
+*/
+
+/* ---------- Chips: categories or meta placed on the image ---------- */
+
+.mbwp-chips {
+	position: absolute;
+	inset-block-end: var(--mb-space-3);
+	z-index: 2;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mb-space-1);
+	max-width: calc(100% - var(--mb-space-5));
+	pointer-events: none;
+}
+
+.mbwp-chips--start {
+	inset-inline-start: var(--mb-space-3);
+}
+
+.mbwp-chips--end {
+	inset-inline-end: var(--mb-space-3);
+	justify-content: flex-end;
+}
+
+.mbwp-chips > * {
+	padding: 2px var(--mb-space-2);
+	border-radius: var(--mb-radius-pill);
+	font-size: var(--mb-font-size-xs);
+	font-weight: 600;
+	line-height: 1.5;
+	letter-spacing: var(--mb-label-tracking);
+	text-transform: var(--mb-label-transform);
+	color: var(--mb-overlay-text);
+	background: color-mix(in srgb, var(--mb-overlay-bg) 70%, transparent);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	white-space: nowrap;
+}
+
+/* Skins that put the text over the bottom of the image: chips move to the top. */
+:where(media-boxes[data-skin='overlay'], media-boxes[data-skin='caption'], media-boxes[data-skin='hover']) .mbwp-chips {
+	inset-block-start: var(--mb-space-3);
+	inset-block-end: auto;
+}
+
+/* ---------- Button ---------- */
+
+.mbwp-actions {
+	margin: var(--mb-space-3) 0 0;
+}
+
+.mbwp-button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 36px;
+	padding: 0 var(--mb-space-4);
+	border-radius: var(--mb-radius-sm);
+	font-size: var(--mb-font-size-sm);
+	font-weight: 600;
+	line-height: 1;
+	text-decoration: none;
+	color: var(--mb-accent-contrast);
+	background: var(--mb-accent);
+	transition: filter var(--mb-duration-fast) var(--mb-ease);
+	pointer-events: auto;
+}
+
+.mbwp-button:hover {
+	filter: brightness(1.12);
+}
+
+.mbwp-button:focus-visible {
+	outline: 2px solid var(--mb-focus);
+	outline-offset: 2px;
+}
+
+/* ---------- A color per category (SPEC 8.5) ---------- */
+
+/* In the text: a dot before the name (any color stays readable). */
+.mbwp-term {
+	padding-inline-start: 0.85em;
+	background: radial-gradient(circle at 0.3em 50%, var(--mbwp-term) 0.3em, transparent calc(0.3em + 0.5px)) no-repeat;
+}
+
+/* On the image: the whole chip takes the color, with black or white text. */
+.mbwp-chips > .mbwp-term {
+	padding-inline-start: var(--mb-space-2);
+	color: var(--mbwp-term-ink);
+	background: var(--mbwp-term);
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+/* Filter buttons of colored categories (the grid's design rules give them --mbwp-term and the dot's content):
+   a dot while off, the category's color while on. */
+.mb-filter::before {
+	width: 0.6em;
+	height: 0.6em;
+	border-radius: 50%;
+	background: var(--mbwp-term);
+}
+
+.mb-filter[aria-pressed='true']::before {
+	background: currentcolor;
+}
+
+.mbwp-sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* ---------- A dark grid's own background (SPEC 8.11) ---------- */
+
+/* The engine's dark theme only sets light text and dark cards: on a light page its buttons and labels would not
+   read. The class is printed when the grid asks for it; the engine sets data-theme. */
+.mbwp-backdrop[data-theme='dark'] {
+	padding: clamp(16px, 2.5vw, 32px);
+	border-radius: calc(var(--mb-radius) + 4px);
+	background: var(--mbwp-backdrop, #14161a);
+}
+
+@media (prefers-color-scheme: dark) {
+	.mbwp-backdrop[data-theme='auto'] {
+		padding: clamp(16px, 2.5vw, 32px);
+		border-radius: calc(var(--mb-radius) + 4px);
+		background: var(--mbwp-backdrop, #14161a);
+	}
+}

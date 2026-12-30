@@ -1,0 +1,11 @@
+.mbwp-block-pick {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+
+	.components-base-control {
+		flex: 1 1 220px;
+	}
+}
